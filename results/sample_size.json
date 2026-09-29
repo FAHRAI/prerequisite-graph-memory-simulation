@@ -1,0 +1,27 @@
+{
+ "pilot_worlds": 512,
+ "sd_pp": {
+  "dose_H18_r0.05_k0.5": 6.627513880918283,
+  "dose_H18_r0.05_k1": 5.924131969739091,
+  "dose_H18_r0.05_k4": 6.14899821906281,
+  "dose_H18_r0.35_k0.5": 5.525263341291795,
+  "dose_H18_r0.35_k1": 4.918957832315065,
+  "dose_H18_r0.35_k4": 5.821757075326854,
+  "dose_H36_r0.05_k0.5": 9.837757559974952,
+  "dose_H36_r0.05_k1": 9.121830184493511,
+  "dose_H36_r0.05_k4": 8.71778052028146,
+  "dose_H36_r0.35_k0.5": 5.5076192801256605,
+  "dose_H36_r0.35_k1": 5.237450208470622,
+  "dose_H36_r0.35_k4": 5.749228240688494,
+  "lookahead_transfer_H18_r0.05_added": 3.1797631472387238,
+  "lookahead_transfer_H18_r0.05_omitted": 4.894428961601119,
+  "lookahead_transfer_H18_r0.35_added": 4.07939085863725,
+  "lookahead_transfer_H18_r0.35_omitted": 3.3614335962986845,
+  "lookahead_transfer_H36_r0.05_added": 5.5134985630777935,
+  "lookahead_transfer_H36_r0.05_omitted": 7.173803978690755,
+  "lookahead_transfer_H36_r0.35_added": 3.2327386184658864,
+  "lookahead_transfer_H36_r0.35_omitted": 3.6014120073861293
+ },
+ "largest": "dose_H36_r0.05_k0.5",
+ "final_worlds": 14336
+}

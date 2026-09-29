@@ -1,0 +1,22 @@
+{
+  "seeds": {
+    "pilot": 3672456236,
+    "final": 1826616688,
+    "robustness": 1183649592
+  },
+  "pilot": {
+    "worlds": 512
+  },
+  "sample_size": {
+    "alpha": 0.05,
+    "half_width_pp": 0.25,
+    "sd_multiplier": 1.0,
+    "minimum": 1024,
+    "round_to": 256
+  },
+  "chunk": 512,
+  "diagnostic_reference_pp": 0.5,
+  "robustness": {
+    "worlds": 14336
+  }
+}
