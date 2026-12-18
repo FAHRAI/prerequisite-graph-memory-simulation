@@ -1,4 +1,4 @@
-"""Registered families, descriptive contrasts, the structural diagnostic and learner trajectories."""
+"""Prespecified families, descriptive contrasts, the structural diagnostic and learner trajectories."""
 
 from __future__ import annotations
 

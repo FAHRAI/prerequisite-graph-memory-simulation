@@ -2,7 +2,7 @@
 
 pilot        simulate the pilot worlds and derive the final number of worlds
 final        simulate the final worlds in chunks
-analyze      registered families, descriptive contrasts, diagnostic and trajectories
+analyze      prespecified families, descriptive contrasts, diagnostic and trajectories
 robustness   simulate and analyze the true-graph-outside-candidates variants
 figures      Figures 1 and 2 from results/analysis.json
 """
