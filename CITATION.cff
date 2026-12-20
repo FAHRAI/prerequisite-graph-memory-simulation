@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this code or data, please cite the paper and this repository. Code: MIT; results, data and figures: CC BY 4.0."
 title: "Retaining prerequisite-graph beliefs across learners in adaptive learning systems: simulation code and results"
 version: 1.0.0
-date-released: 2026-12-18
+date-released: 2026-12-20
 license: MIT
 repository-code: "https://github.com/FAHRAI/prerequisite-graph-memory-simulation"
 authors:
