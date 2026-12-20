@@ -49,12 +49,13 @@ def test_reported_robustness_result():
 
 @pytest.mark.skipif(not (DATA / "final").exists(), reason="final records not downloaded")
 def test_analysis_reproduces_from_final_records():
-    records = experiment.load_records(sorted((DATA / "final").glob("chunk_*.npz")))
+    worlds = json.loads((RESULTS / "sample_size.json").read_text())["final_worlds"]
+    records = experiment.load_records(sorted((DATA / "final").glob("chunk_*.npz")), CONFIG["seeds"]["final"], worlds)
     result = json.loads(json.dumps(analysis.analyze(records, CONFIG["diagnostic_reference_pp"])))
     assert result == json.loads((RESULTS / "analysis.json").read_text())
 
 
 @pytest.mark.skipif(not (DATA / "robustness").exists(), reason="robustness records not downloaded")
 def test_robustness_reproduces_from_records():
-    result = json.loads(json.dumps(robustness.analyze(DATA / "robustness" / "records.npz")))
+    result = json.loads(json.dumps(robustness.analyze(DATA / "robustness" / "records.npz", CONFIG)))
     assert result == json.loads((RESULTS / "robustness.json").read_text())

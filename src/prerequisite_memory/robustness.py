@@ -62,9 +62,13 @@ def _mastery_pp(mastered, first=False):
     return 100 * (mastered[:, 0].astype(float) if first else mastered.mean(1)) / SKILLS
 
 
-def analyze(path):
+def analyze(path, config):
     """Memory-effect difference and direct GI-minus-averaging contrasts for each variant."""
     data = np.load(Path(path), allow_pickle=False)
+    if int(data["seed_base"]) != config["seeds"]["robustness"]:
+        raise ValueError("records were generated with a different seed")
+    if any(data[k].shape[0] != config["robustness"]["worlds"] for k in data.files if k != "seed_base"):
+        raise ValueError("records do not cover the configured number of worlds")
     result = dict(worlds=int(data["M1_gi_shared"].shape[0]), variants={})
     for variant in TRUTHS:
 

@@ -90,7 +90,7 @@ python scripts/make_figs_journal.py         # writes figures/journal/
 
 ## Data
 
-The raw pilot, final and robustness records (`data/`, 335 MB) are archived on Zenodo:
+The raw pilot, final and robustness records (`data/`, 351 MB) are archived on Zenodo:
 https://doi.org/10.5281/zenodo.25459323
 
 ## Citation and license

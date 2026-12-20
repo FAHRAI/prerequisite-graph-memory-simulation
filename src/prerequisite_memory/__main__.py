@@ -40,7 +40,9 @@ def main(argv=None):
         worlds = json.loads((results / "sample_size.json").read_text())["final_worlds"]
         experiment.run_final(config, worlds, data / "final")
     elif args.command == "analyze":
-        records = experiment.load_records(sorted((data / "final").glob("chunk_*.npz")))
+        worlds = json.loads((results / "sample_size.json").read_text())["final_worlds"]
+        chunks = sorted((data / "final").glob("chunk_*.npz"))
+        records = experiment.load_records(chunks, config["seeds"]["final"], worlds)
         _write(results / "analysis.json", analysis.analyze(records, config["diagnostic_reference_pp"]))
         analysis.write_world_endpoints(records, results / "world_endpoints.csv.gz")
     elif args.command == "robustness":
@@ -48,7 +50,7 @@ def main(argv=None):
         if not path.exists():
             path.parent.mkdir(parents=True, exist_ok=True)
             robustness.run(config, path)
-        _write(results / "robustness.json", robustness.analyze(path))
+        _write(results / "robustness.json", robustness.analyze(path, config))
     elif args.command == "figures":
         from . import figures
 

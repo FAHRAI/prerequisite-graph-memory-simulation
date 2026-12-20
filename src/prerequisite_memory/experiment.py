@@ -35,15 +35,17 @@ def save_records(path, records, world_ids, seed_base):
     )
 
 
-def load_records(paths):
+def load_records(paths, seed, worlds):
     parts = [np.load(p, allow_pickle=False) for p in sorted(paths)]
     expected = [f"{cell.name}|{config.id}" for cell, config in RUNS]
     for part in parts:
         if list(part["runs"]) != expected:
             raise ValueError("run layout differs from the design")
+        if int(part["seed_base"]) != seed:
+            raise ValueError("records were generated with a different seed")
     records = {k: np.concatenate([p[k] for p in parts]) for k in (*RECORD_KEYS, "world_ids")}
-    if len(set(records["world_ids"].tolist())) != len(records["world_ids"]):
-        raise ValueError("duplicate world ids")
+    if not np.array_equal(np.sort(records["world_ids"]), np.arange(worlds)):
+        raise ValueError(f"world ids are not the complete set 0..{worlds - 1}")
     order = np.argsort(records["world_ids"])
     return {k: v[order] for k, v in records.items()}
 
@@ -70,7 +72,7 @@ def run_pilot(config, directory):
         save_records(
             path, simulate(generate_worlds(config["seeds"]["pilot"], 0, n)), range(n), config["seeds"]["pilot"]
         )
-    records = load_records([path])
+    records = load_records([path], config["seeds"]["pilot"], n)
     sd = sizing_standard_deviations(records["mastered"])
     largest = max(sd, key=sd.get)
     return dict(pilot_worlds=n, sd_pp=sd, largest=largest, final_worlds=final_worlds(sd[largest], config))

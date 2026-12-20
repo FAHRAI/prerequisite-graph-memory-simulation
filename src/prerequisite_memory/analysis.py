@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import gzip
+import io
 import itertools
 import math
 from statistics import NormalDist
@@ -102,7 +103,7 @@ def analyze(records, diagnostic_reference_pp):
 
 
 def write_world_endpoints(records, path):
-    with gzip.open(path, "wt", newline="") as f:
+    with gzip.GzipFile(path, "wb", mtime=0) as gz, io.TextIOWrapper(gz, encoding="utf-8", newline="") as f:
         writer = csv.writer(f)
         writer.writerow(["world", "cell", "config", "C1_pp", "C10_pp"])
         for i, (cell, config) in enumerate(RUNS):
